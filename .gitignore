@@ -1,0 +1,29 @@
+# Data files
+*.RData
+*.rds
+*.csv
+*.tsv
+data/
+results/
+*.h5
+*.hdf5
+
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Credentials
+.env
+*.key
+*.pem
