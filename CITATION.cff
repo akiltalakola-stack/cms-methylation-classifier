@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CMS Methylation Classifier"
+abstract: "A DNA methylation based classifier for the four Consensus Molecular Subtypes (CMS1 through CMS4) of colorectal cancer. Trained on TCGA (COAD and READ, n=318) and externally validated on the Colonomics cohort (n=76). Achieves 89.1% overall accuracy on held-out TCGA with 71.4% CMS4 sensitivity, and 77.6% accuracy on Colonomics with 75.0% CMS4 sensitivity. Both CMS4 sensitivities exceed the 70% clinical biomarker sensitivity threshold."
+authors:
+  - family-names: Talakola
+    given-names: Akil
+    affiliation: "Fels Cancer Institute for Personalized Medicine, Lewis Katz School of Medicine, Temple University"
+  - family-names: Tran
+    given-names: Ivy
+    affiliation: "Fels Cancer Institute for Personalized Medicine, Lewis Katz School of Medicine, Temple University"
+  - family-names: Reichenbach
+    given-names: Zachary
+    affiliation: "Lewis Katz School of Medicine, Temple University"
+  - family-names: Ghosh
+    given-names: Jayashri
+    affiliation: "Fels Cancer Institute for Personalized Medicine, Lewis Katz School of Medicine, Temple University"
+repository-code: "https://github.com/akiltalakola-stack/cms-methylation-classifier"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-05"
+keywords:
+  - colorectal cancer
+  - DNA methylation
+  - consensus molecular subtypes
+  - CMS
+  - elastic net
+  - bioinformatics
+  - biomarker

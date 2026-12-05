@@ -1,16 +1,26 @@
 # CMS Methylation Classifier
 
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![R](https://img.shields.io/badge/R-%E2%89%A54.3-276DC3?logo=r)
+![Status: Preprint in prep](https://img.shields.io/badge/status-preprint%20in%20prep-orange)
+![Submitted: DDW 2027](https://img.shields.io/badge/submitted-DDW%202027-informational)
+![Submitted: ESRF 2027](https://img.shields.io/badge/submitted-ESRF%202027-informational)
+
 A DNA methylation based classifier for the four Consensus Molecular Subtypes (CMS1 through CMS4) of colorectal cancer. Built on TCGA data (COAD and READ, n=318), validated externally on the Colonomics cohort (n=76).
 
-The classifier addresses a gap in prior methylation based CMS classification: Van den Berg et al. (2021) reported 46.7% CMS4 sensitivity, concluding that methylation could not reliably distinguish the subtype where accurate classification matters most. This classifier reaches 71.4% CMS4 sensitivity on held-out TCGA and 75.0% on external Colonomics, both exceeding the 70% clinical biomarker sensitivity threshold.
+The classifier addresses a gap in prior methylation based CMS classification: Van den Berg et al. (2021) reported 46.7% CMS4 sensitivity, concluding that methylation could not reliably distinguish the subtype where accurate classification matters most. This classifier reaches **71.4% CMS4 sensitivity on held-out TCGA** and **75.0% on external Colonomics**, both exceeding the 70% clinical biomarker sensitivity threshold.
 
 ## Why methylation
 
 RNA based CMS classification (CMSclassifier) is the current standard, but RNA degrades in formalin fixed paraffin embedded (FFPE) tissue, the universal clinical sample. DNA methylation is stable in FFPE for years, making a methylation based classifier a viable path to CMS subtyping in routine pathology.
 
-## Results summary
+## Results
 
-TCGA held-out test set (n=64):
+![Sensitivity and specificity by cohort](figures/metrics_bars.png)
+
+Dashed line: 70% clinical biomarker threshold. CMS4 clears the threshold on both cohorts.
+
+### TCGA held-out test set (n=64)
 
 | CMS  | Sensitivity | Specificity | PPV   |
 |------|-------------|-------------|-------|
@@ -19,9 +29,9 @@ TCGA held-out test set (n=64):
 | CMS3 | 88.9%       | 98.2%       | 88.9% |
 | CMS4 | 71.4%       | 96.5%       | 71.4% |
 
-Overall accuracy: 89.1%
+Overall accuracy: **89.1%**
 
-Colonomics external validation (n=76):
+### Colonomics external validation (n=76)
 
 | CMS  | Sensitivity | Specificity | PPV    |
 |------|-------------|-------------|--------|
@@ -30,7 +40,14 @@ Colonomics external validation (n=76):
 | CMS3 | 100.0%      | 90.1%       | 41.7%  |
 | CMS4 | 75.0%       | 89.7%       | 46.2%  |
 
-Overall accuracy: 77.6%
+Overall accuracy: **77.6%**
+
+### Confusion matrices
+
+<p align="center">
+  <img src="figures/confusion_tcga.png" width="48%" alt="TCGA confusion matrix" />
+  <img src="figures/confusion_colonomics.png" width="48%" alt="Colonomics confusion matrix" />
+</p>
 
 ## Methods overview
 
@@ -41,7 +58,7 @@ Overall accuracy: 77.6%
 - **Split:** 80% train, 20% held-out test (n=64), stratified by CMS
 - **External validation:** Colonomics cohort (n=76 colon tumors)
 
-See `docs/methods.md` for the full pipeline.
+See [`docs/methods.md`](docs/methods.md) for the full pipeline.
 
 ## Discriminative CpGs
 
@@ -55,33 +72,35 @@ Top discriminative CpGs by class map to genes consistent with established CMS bi
 ## Repo structure
 
 ```
-R/                      Analysis scripts, numbered in order of execution
-  01_preprocess_tcga.R  Pull TCGA data via TCGAbiolinks, run SSP labeling
-  02_combat_integration.R  ComBat batch correction with Colonomics
-  03_train_classifier.R Multinomial elastic net training
-  04_evaluate.R         Sensitivity, specificity, PPV per class
-  05_top_cpgs.R         Top discriminative CpGs with gene annotation
+R/                           Analysis scripts, numbered in order of execution
+  01_preprocess_tcga.R       Pull TCGA data via TCGAbiolinks, run SSP labeling
+  02_combat_integration.R    ComBat batch correction with Colonomics
+  03_train_classifier.R      Multinomial elastic net training
+  04_evaluate.R              Sensitivity, specificity, PPV per class
+  05_top_cpgs.R              Top discriminative CpGs with gene annotation
+  06_figures.R               Confusion matrices and metrics bar chart
 
-docs/                   Methodology and results
-  methods.md            Full pipeline documentation
-  results.md            Complete per cohort results tables
+docs/                        Methodology and results
+  methods.md                 Full pipeline documentation
+  results.md                 Complete per cohort results tables
 
-example_output/         Example outputs
-  sens_spec_table.md    Formatted metrics table
+figures/                     Generated figures (PNG)
+example_output/              Example console outputs
 ```
 
 ## Requirements
 
 - R >= 4.3
-- Bioconductor packages: `TCGAbiolinks`, `CMSclassifier`, `sva`, `IlluminaHumanMethylation450kanno.ilmn12.hg19`
-- CRAN packages: `glmnet`, `data.table`
+- Bioconductor: `TCGAbiolinks`, `CMSclassifier`, `sva`, `IlluminaHumanMethylation450kanno.ilmn12.hg19`
+- CRAN: `glmnet`, `data.table`, `ggplot2`
 
 Install:
 
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-BiocManager::install(c("TCGAbiolinks", "sva", "IlluminaHumanMethylation450kanno.ilmn12.hg19"))
-install.packages(c("glmnet", "data.table"))
+BiocManager::install(c("TCGAbiolinks", "sva",
+                       "IlluminaHumanMethylation450kanno.ilmn12.hg19"))
+install.packages(c("glmnet", "data.table", "ggplot2"))
 # CMSclassifier is on GitHub
 devtools::install_github("Sage-Bionetworks/CMSclassifier")
 ```
@@ -96,7 +115,7 @@ No data is included in this repository.
 
 ## Citation
 
-This classifier is being prepared for publication. Current work has been submitted to:
+See [`CITATION.cff`](CITATION.cff). This work has been submitted to:
 - DDW (Digestive Disease Week) 2027
 - ESRF (Eastern Atlantic Student Research Forum) 2027
 
@@ -105,8 +124,8 @@ This classifier is being prepared for publication. Current work has been submitt
 Akil Talakola  
 Fels Cancer Institute for Personalized Medicine  
 Lewis Katz School of Medicine, Temple University  
-Advised by Ivy Tran and Dr. Jayashri Ghosh
+Advised by Ivy Tran, Zachary Reichenbach, and Dr. Jayashri Ghosh
 
 ## License
 
-MIT License, see LICENSE file.
+MIT License, see [LICENSE](LICENSE).
