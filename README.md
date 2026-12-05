@@ -16,11 +16,40 @@ RNA based CMS classification (CMSclassifier) is the current standard, but RNA de
 
 ## Results
 
+### Sensitivity and specificity
+
 ![Sensitivity and specificity by cohort](figures/metrics_bars.png)
 
 Dashed line: 70% clinical biomarker threshold. CMS4 clears the threshold on both cohorts.
 
-### TCGA held-out test set (n=64)
+### ROC curves
+
+![ROC curves by CMS class](figures/roc_curves.png)
+
+One vs rest ROC curves for each CMS class. AUC values are shown in the legend.
+
+### Confusion matrices
+
+<p align="center">
+  <img src="figures/confusion_tcga.png" width="48%" alt="TCGA confusion matrix" />
+  <img src="figures/confusion_colonomics.png" width="48%" alt="Colonomics confusion matrix" />
+</p>
+
+### Predicted probability heatmap
+
+![Per sample predicted probabilities](figures/probability_heatmap.png)
+
+Each column is a TCGA test sample. Rows are the four CMS classes. Darker = higher predicted probability. Samples are ordered by true CMS label with true vs predicted shown as the top annotations, so misclassifications are visible.
+
+### Top discriminative CpGs by class
+
+![Top CpGs heatmap](figures/top_cpgs_heatmap.png)
+
+Methylation values of the top 10 discriminative CpGs per CMS class across TCGA test samples, grouped by true CMS label. Block structure along the diagonal indicates each subtype's CpGs separate samples by class.
+
+### Per class metrics tables
+
+TCGA held-out test set (n=64), overall accuracy 89.1%:
 
 | CMS  | Sensitivity | Specificity | PPV   |
 |------|-------------|-------------|-------|
@@ -29,9 +58,7 @@ Dashed line: 70% clinical biomarker threshold. CMS4 clears the threshold on both
 | CMS3 | 88.9%       | 98.2%       | 88.9% |
 | CMS4 | 71.4%       | 96.5%       | 71.4% |
 
-Overall accuracy: **89.1%**
-
-### Colonomics external validation (n=76)
+Colonomics external validation (n=76), overall accuracy 77.6%:
 
 | CMS  | Sensitivity | Specificity | PPV    |
 |------|-------------|-------------|--------|
@@ -39,15 +66,6 @@ Overall accuracy: **89.1%**
 | CMS2 | 76.7%       | 87.5%       | 95.8%  |
 | CMS3 | 100.0%      | 90.1%       | 41.7%  |
 | CMS4 | 75.0%       | 89.7%       | 46.2%  |
-
-Overall accuracy: **77.6%**
-
-### Confusion matrices
-
-<p align="center">
-  <img src="figures/confusion_tcga.png" width="48%" alt="TCGA confusion matrix" />
-  <img src="figures/confusion_colonomics.png" width="48%" alt="Colonomics confusion matrix" />
-</p>
 
 ## Methods overview
 
@@ -79,6 +97,9 @@ R/                           Analysis scripts, numbered in order of execution
   04_evaluate.R              Sensitivity, specificity, PPV per class
   05_top_cpgs.R              Top discriminative CpGs with gene annotation
   06_figures.R               Confusion matrices and metrics bar chart
+  07_roc_curves.R            One vs rest ROC curves with AUC
+  08_top_cpgs_heatmap.R      Top CpGs x samples heatmap
+  09_probability_heatmap.R   Per sample predicted probability heatmap
 
 docs/                        Methodology and results
   methods.md                 Full pipeline documentation
@@ -92,7 +113,7 @@ example_output/              Example console outputs
 
 - R >= 4.3
 - Bioconductor: `TCGAbiolinks`, `CMSclassifier`, `sva`, `IlluminaHumanMethylation450kanno.ilmn12.hg19`
-- CRAN: `glmnet`, `data.table`, `ggplot2`
+- CRAN: `glmnet`, `data.table`, `ggplot2`, `pROC`, `pheatmap`
 
 Install:
 
@@ -100,7 +121,7 @@ Install:
 if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
 BiocManager::install(c("TCGAbiolinks", "sva",
                        "IlluminaHumanMethylation450kanno.ilmn12.hg19"))
-install.packages(c("glmnet", "data.table", "ggplot2"))
+install.packages(c("glmnet", "data.table", "ggplot2", "pROC", "pheatmap"))
 # CMSclassifier is on GitHub
 devtools::install_github("Sage-Bionetworks/CMSclassifier")
 ```
