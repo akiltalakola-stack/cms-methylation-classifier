@@ -47,6 +47,13 @@ Each column is a TCGA test sample. Rows are the four CMS classes. Darker = highe
 
 Methylation values of the top 10 discriminative CpGs per CMS class across TCGA test samples, grouped by true CMS label. Block structure along the diagonal indicates each subtype's CpGs separate samples by class.
 
+
+### Demographic subset analysis (supplementary)
+
+![White-only vs full training comparison](figures/subset_to_white_comparison.png)
+
+TCGA is multi-racial; Colonomics is a European cohort. I tested whether training on white-only TCGA patients would improve external generalization. Overall Colonomics accuracy improves (77.6% to 81.6%) and CMS1 and CMS2 sensitivities rise, but CMS4 sensitivity drops below the 70% clinical biomarker threshold. The full multi-racial training set remains optimal for CMS4 identification. See [`docs/results.md`](docs/results.md) for the full table.
+
 ### Per class metrics tables
 
 TCGA held-out test set (n=64), overall accuracy 89.1%:
@@ -100,6 +107,7 @@ R/                           Analysis scripts, numbered in order of execution
   07_roc_curves.R            One vs rest ROC curves with AUC
   08_top_cpgs_heatmap.R      Top CpGs x samples heatmap
   09_probability_heatmap.R   Per sample predicted probability heatmap
+  10_subset_to_white.R       Supplementary demographic subset analysis
 
 docs/                        Methodology and results
   methods.md                 Full pipeline documentation

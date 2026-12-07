@@ -40,3 +40,19 @@ See `R/05_top_cpgs.R` output for full list. Headline signals:
 - CMS2: VAV2 (WNT), NME2 (MYC pathway), SLC1A5 (MYC driven metabolism)
 - CMS3: AKAP2, PRKAR1B (PKA signaling), AMBRA1 (autophagy)
 - CMS4: SKI (TGF-beta), SERPINB5 / maspin (EMT, invasion)
+
+## Supplementary: demographic subset analysis
+
+To test whether cross-cohort generalization is driven by demographic matching between the training and external cohorts (TCGA includes multiple self-reported racial groups; Colonomics is a European cohort), I retrained the classifier using only white-identified TCGA patients (n=180) with the same hyperparameters and tested on the same held-out TCGA samples and Colonomics cohort.
+
+| Metric                 | White-only training (n=180) | Full training (n=254) |
+|------------------------|------------------------------|-----------------------|
+| TCGA test overall      | 85.9%                        | **89.1%**             |
+| TCGA CMS4 sensitivity  | 57.1%                        | **71.4%**             |
+| Colonomics overall     | **81.6%**                    | 77.6%                 |
+| Colonomics CMS1 sens   | **100.0%**                   | 66.7%                 |
+| Colonomics CMS2 sens   | **83.3%**                    | 76.7%                 |
+| Colonomics CMS3 sens   | 100.0%                       | 100.0%                |
+| Colonomics CMS4 sens   | 50.0%                        | **75.0%**             |
+
+**Interpretation:** training on white-only TCGA improves overall Colonomics accuracy and sensitivity for CMS1 and CMS2, consistent with demographic matching to a European external cohort. However, CMS4 sensitivity on Colonomics drops below the 70% clinical biomarker threshold, indicating that for the clinically most important subtype, training sample size outweighs demographic matching. The full multi-racial training set remains optimal for CMS4 identification.
