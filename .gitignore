@@ -3,8 +3,8 @@
 *.rds
 *.csv
 *.tsv
-data/
-results/
+data/*
+results/*
 *.h5
 *.hdf5
 
@@ -27,3 +27,10 @@ results/
 .env
 *.key
 *.pem
+
+# Exceptions
+!data/DDW_model_LOCKED_*.RData
+!data/best_model_*.RData
+!results/van_den_berg_predictions.csv
+!results/van_den_berg_confusion.csv
+!figures/van_den_berg_confusion.png
